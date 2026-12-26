@@ -293,7 +293,8 @@ const BETTER = {
  butterfly: '<path d="M58 36 Q50 22 44 22 M62 36 Q70 22 76 22" stroke="#343a40" stroke-width="2" fill="none"/><ellipse cx="40" cy="46" rx="22" ry="20" fill="#f783ac"/><ellipse cx="80" cy="46" rx="22" ry="20" fill="#f783ac"/><ellipse cx="44" cy="78" rx="16" ry="14" fill="#9c36b5"/><ellipse cx="76" cy="78" rx="16" ry="14" fill="#9c36b5"/><circle cx="36" cy="44" r="5" fill="#fff"/><circle cx="84" cy="44" r="5" fill="#fff"/><circle cx="40" cy="78" r="3" fill="#fff"/><circle cx="80" cy="78" r="3" fill="#fff"/><rect x="57" y="34" width="6" height="56" rx="3" fill="#343a40"/>',
  pig: '<polygon points="34,44 36,24 54,38" fill="#ffc9c9"/><polygon points="86,44 84,24 66,38" fill="#ffc9c9"/><circle cx="60" cy="64" r="30" fill="#ffc9c9"/><ellipse cx="60" cy="74" rx="14" ry="10" fill="#f783ac"/><circle cx="55" cy="74" r="2" fill="#c2255c"/><circle cx="65" cy="74" r="2" fill="#c2255c"/><circle cx="48" cy="58" r="4" fill="#212529"/><circle cx="72" cy="58" r="4" fill="#212529"/>'
 };
-TOPICS.forEach(t => t.words.forEach(w => { if (BETTER[w.en] && w.s.startsWith('<')) w.s = BETTER[w.en]; }));
+const EMO = {cat:'🐱',dog:'🐶',duck:'🦆',cow:'🐮',horse:'🐴',bird:'🐦',fish:'🐟',lion:'🦁',tiger:'🐯',elephant:'🐘',monkey:'🐵',giraffe:'🦒',zebra:'🦓',bear:'🐻',rabbit:'🐰',frog:'🐸',turtle:'🐢',snake:'🐍',sheep:'🐑',goat:'🐐',chicken:'🐔',fox:'🦊',wolf:'🐺',owl:'🦉',bee:'🐝',butterfly:'🦋',pig:'🐷'};
+TOPICS.forEach(t => t.words.forEach(w => { if (EMO[w.en] && w.s.startsWith('<')) w.s = 'E:' + EMO[w.en]; }));
 const ALL = TOPICS.flatMap(t => t.words);
 const GAMES = [
   {id:'pic', icon:'🖼️', name:'Rasmni top'},
